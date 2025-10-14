@@ -1,0 +1,9 @@
+// API Configuration for React Frontend
+// This file will be served by CloudFront and sets the API Gateway endpoint
+// The API URL will be injected during deployment via CDK stack outputs
+
+// Default to placeholder - will be updated by deployment process
+window.REACT_APP_API_URL = 'YOUR_API_GATEWAY_URL_HERE';
+
+// For local development, you can override this with:
+// window.REACT_APP_API_URL = 'http://localhost:3000';

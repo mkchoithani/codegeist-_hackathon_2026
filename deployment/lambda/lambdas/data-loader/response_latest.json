@@ -1,0 +1,1 @@
+{"statusCode": 200, "body": "{\"message\": \"Objects queued and ECS tasks triggered successfully\", \"bucket\": \"campfire-temp-files\", \"prefix\": \"Adient/\", \"objects_found\": 10, \"messages_sent\": 10, \"failed_messages\": 0, \"ecs_tasks_started\": 0, \"ecs_tasks_failed\": 10, \"queue_url\": \"https://sqs.us-east-1.amazonaws.com/150810356841/primer-batch-processing-dev\"}"}
