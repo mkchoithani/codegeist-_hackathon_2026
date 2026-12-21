@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "manifest": {
+    "id": "ai-code-review-assistant",
+    "name": "AI Code Review Assistant",
+    "description": "An Atlassian Forge app that helps software teams with intelligent code review assistance and Jira integration",
+    "icons": {
+      "48": "images/icon.png"
+    },
+    "author": "Manish Kumar Chauthani",
+    " Atlassian platform support": [
+      "jira",
+      "confluence"
+    ],
+    "dataExpiry": "PT24H",
+    "permissions": [
+      "read:jira-issues",
+      "write:jira-issues",
+      "read:confluence-content"
+    ],
+    "modules": {
+      "jiraSidebar": {
+        "location": "jira.sidebar.context",
+        "modules": {
+          "jira.issue.fields.description": {
+            "url": "/jira-sidebar",
+            "key": "jira-issue-description"
+          },
+          "jira.issue.add.description": {
+            "url": "/jira-sidebar",
+            "key": "jira-issue-sidebar"
+          }
+        }
+      },
+      "confluenceSidebar": {
+        "location": "confluence.sidebar.context",
+        "modules": {
+          "confluence.page.body": {
+            "url": "/confluence-sidebar",
+            "key": "confluence-page-sidebar"
+          }
+        }
+      },
+      "jiraToolbar": {
+        "location": "jira.toolbar",
+        "modules": {
+          "jira.tools": {
+            "url": "/jira-toolbar",
+            "key": "jira-toolbar-item"
+          }
+        }
+      },
+      "confluenceToolbar": {
+        "location": "confluence.toolbar",
+        "modules": {
+          "confluence.tools": {
+            "url": "/confluence-toolbar",
+            "key": "confluence-toolbar-item"
+          }
+        }
+      }
+    },
+    "routes": {
+      "/jira-sidebar": {
+        "view": "src/pages/jira-sidebar.html"
+      },
+      "/confluence-sidebar": {
+        "view": "src/pages/confluence-sidebar.html"
+      },
+      "/jira-toolbar": {
+        "view": "src/pages/jira-toolbar.html"
+      },
+      "/confluence-toolbar": {
+        "view": "src/pages/confluence-toolbar.html"
+      }
+    }
+  }
+}

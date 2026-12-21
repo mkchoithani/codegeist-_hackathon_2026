@@ -1,91 +1,164 @@
+# Forge AI Code Review Assistant
 
-# AI Document Analysis Platform
+**An Atlassian Forge app that brings AI-powered code review assistance into Jira and Confluence workflows.**
 
-A highly configurable, enterprise-grade AI chatbot platform for document analysis and knowledge retrieval. This system can be easily customized for different use cases through simple configuration changes, making it suitable for manufacturing quotes, legal document analysis, medical records processing, financial document review, and more.
+[![DevPost Hackathon 2026](https://img.shields.io/badge/Hackathon-DevPost-important?style=for-the-badge)](https://devpost.com)
+[![Forge](https://img.shields.io/badge/Atlassian-Forge-17272B?style=for-the-badge)](https://developer.atlassian.com/forge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-## 🚀 Key Features
+---
 
-- **Fully Configurable**: Customize for any domain by updating the `training_materials` folder
-- **Semantic Search**: Vector-based document search using AWS Bedrock embeddings
-- **Scalable Architecture**: AWS CDK infrastructure with auto-scaling ECS and Lambda
-- **Enterprise Ready**: Aurora PostgreSQL with pgvector, CloudFront CDN, and comprehensive security
-- **Container-Based**: Dockerized components for consistent deployment across environments
+## 📝 Project Summary
 
-## 🎯 Current Configuration
+**AI Code Review Assistant** is a Forge-built Atlassian application that transforms how development teams handle code reviews and documentation quality. By integrating directly into Jira issues and Confluence pages, the app provides intelligent code analysis, review suggestions, and documentation insights without leaving the Atlassian ecosystem.
 
-This instance is currently configured for **manufacturing quote generation and analysis**, but can be easily reconfigured for other document analysis use cases.
+**Built for:** DevPost Hackathon 2026  
+**Platform:** Atlassian Forge  
+**Languages:** TypeScript, HTML, CSS  
+**Founder:** Manish Kumar Chauthani
 
-## Prerequisites
+---
 
-### AWS Bedrock Foundation Models
+## ✨ Key Features
 
-Before deploying this system, ensure the following foundation models are enabled in your AWS Bedrock console under "Model access":
+### Jira Integration
+- **Sidebar**: Analyze current Jira issue code changes, provide review suggestions, and track review status
+- **Toolbar**: One-click access to code analysis from any Jira issue page
+- **Issue linking**: Auto-detect and display current Jira issue key on the sidebar
 
-#### Required Models (Currently Used):
-- **Cohere Embed English** (`cohere.embed-english-v3`) - **Used for text embeddings**
-- **Amazon Nova Lite** (`amazon.nova-lite-v1:0`) - **Used for LLM responses**  
-- **Claude 3 Haiku** (`anthropic.claude-3-haiku-20240307-v1:0`) - **Used by Bedrock Agent**
+### Confluence Integration  
+- **Sidebar**: Analyze documentation pages, suggest code examples, update API references
+- **Toolbar**: Quick analysis of Confluence page content with AI-powered insights
+- **Code snippet detection**: Identify and review embedded code within documentation
 
-#### Optional Models (Referenced in legacy Lambda functions):
-- **Amazon Titan Text Embeddings V2** (`amazon.titan-embed-text-v2:0`)
-- **Claude 3 Sonnet** (`anthropic.claude-3-sonnet-20240229-v1:0`)
+### Cross-Platform Consistency
+- Unified design language across Jira and Confluence
+- Consistent UI patterns, typography, and color schemes
+- Responsive layouts that work in both product contexts
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+### AI-Powered Analysis
+- Code quality assessments
+- Documentation suggestions
+- Migration guide recommendations
+- Troubleshooting guides
+- Test coverage recommendations
 
-This project is set up like a standard Python project.  The initialization process also creates
-a virtualenv within this project, stored under the .venv directory.  To create the virtualenv
-it assumes that there is a `python3` executable in your path with access to the `venv` package.
-If for any reason the automatic creation of the virtualenv fails, you can create the virtualenv
-manually once the init process completes.
+---
 
-To manually create a virtualenv on MacOS and Linux:
+## 🏗️ Technical Architecture
 
+### Platform
+- **Atlassian Forge** - Serverless application platform
+- **TypeScript** - Application logic and type safety
+- **HTML/CSS/JavaScript** - UI components
+
+### Structure
 ```
-$ python3 -m venv .venv
-```
-
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
-
-```
-$ source .venv/bin/activate
-```
-
-If you are a Windows platform, you would activate the virtualenv like this:
-
-```
-% .venv\Scripts\activate.bat
-```
-
-Once the virtualenv is activated, you can install the required dependencies.
-
-```
-$ pip install -r requirements.txt
-```
-
-At this point you can now synthesize the CloudFormation template for this code.
-
-```
-$ cdk synth
-```
-
-You can now begin exploring the source code, contained in the primer_ai_platform directory.
-There is also a very trivial test included that can be run like this:
-
-```
-$ pytest
+forge-codegeist/
+├── manifest.json        # App configuration and permissions
+├── atlassian-app.json   # Additional manifest settings
+├── atlassian-info.json  # API group definitions
+├── src/
+│   ├── index.ts         # Main app logic and host detection
+│   └── pages/           # HTML UI for each context
+│       ├── jira-sidebar.html
+│       ├── jira-toolbar.html
+│       ├── confluence-sidebar.html
+│       └── confluence-toolbar.html
+├── images/              # App icons and assets
+└── README.md            # Project documentation
 ```
 
-To add additional dependencies, for example other CDK libraries, just add to
-your requirements.txt file and rerun the `pip install -r requirements.txt`
-command.
+### Key Technologies
+- `@atlassian/forge` - Forge SDK for platform integration
+- Forge permissions: `read:jira-issues`, `write:jira-issues`, `read:confluence-content`
+- Data expiry: PT24H for cached issue/page data
+- REST API calls to Jira and Confluence endpoints
 
-## Useful commands
+### UI Design
+- Atlassian design system compliance
+- Consistent component library (buttons, cards, code blocks, status indicators)
+- Platform-specific adaptations for Jira vs Confluence contexts
 
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
+---
 
-Enjoy!
+## 🚀 Getting Started
+
+### Prerequisites
+1. **Atlassian account** with Jira and Confluence access
+2. **Forge CLI** installed: `npm install -g @atlassian/cli`
+3. **Node.js** 18+ for local development
+
+### Installation
+```bash
+# Clone the repository
+git clone https://github.com/mkchoithani/codegeist-_hackathon_2026.git
+
+# Navigate to the project
+cd codegeist-_hackathon_2026/forge-codegeist
+
+# Install dependencies (if any)
+npm install
+
+# Start development mode
+npx forge tunnel
+
+# Or deploy directly
+npx forge deploy
+```
+
+### Configuration
+1. Create a new Forge app in the Atlassian developer console
+2. Configure the manifest with your app ID
+3. Set up Jira and Confluence site permissions
+4. Enable required API access in your Atlassian site
+
+---
+
+## 📸 Demo Scenario
+
+### Jira Use Case
+1. Navigate to any Jira issue with code changes linked
+2. Click the **AI Code Review Assistant** sidebar button
+3. View automated code analysis including:
+   - Code quality score and suggestions
+   - Missing JSDoc comments
+   - Error handling improvements
+   - Test coverage recommendations
+4. Click the toolbar button for quick analysis from the issue header
+
+### Confluence Use Case
+1. Open a Confluence page with embedded code snippets
+2. Click the **AI Code Review Assistant** sidebar button
+3. Receive documentation quality insights:
+   - Code example relevance assessments
+   - API reference update suggestions
+   - Migration guide recommendations
+   - Troubleshooting guide gaps
+4. Use the toolbar button for quick page analysis
+
+---
+
+## 🎯 Hackathon Submissions
+
+This project is submitted to:
+- **DevPost Hackathon 2026**
+- **Category:** AI & Developer Tools
+- **Focus:** Atlassian ecosystem integration
+
+**Live Demo:** [Add your DevPost link here]  
+**GitHub:** [https://github.com/mkchoithani/codegeist-_hackathon_2026](https://github.com/mkchoithani/codegeist-_hackathon_2026)
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- Built with ❤️ using [Atlassian Forge](https://developer.atlassian.com/forge)
+- Inspired by the need to reduce context switching in developer workflows
+- Thanks to the Atlassian developer community for excellent documentation

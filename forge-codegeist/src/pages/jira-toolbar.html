@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html data-require="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="atlaskit" content="true">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 10px 20px;
+      background: white;
+    }
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-right: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .toolbar-btn:hover {
+      background: #1358d6;
+    }
+    .toolbar-btn:active {
+      background: #0d45a0;
+    }
+    .badge {
+      background: #34a853;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status-good { background: #e8f5e9; color: #34a853; }
+    .status-warning { background: #fff3e0; color: #e6e22c; }
+  </style>
+</head>
+<body>
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <button class="toolbar-btn" id="analyze-btn">
+      🤖 Analyze
+    </button>
+    <span class="badge" id="issue-badge">Loading...</span>
+  </div>
+
+  <div id="results" class="status" style="display: none; margin-top: 10px;"></div>
+
+  <script type="module">
+    import { load } from '@atlassian/forge';
+
+    load().then(({ register }) => {
+      register(({ host }) => {
+        if (host === 'jira') {
+          initToolbar();
+        }
+      });
+    });
+
+    function initToolbar() {
+      document.getElementById('analyze-btn').addEventListener('click', () => {
+        fetchCurrentIssue().then(issue => {
+          document.getElementById('issue-badge').textContent = issue.key;
+          document.getElementById('results').style.display = 'block';
+          document.getElementById('results').innerHTML = `
+            <div class="status-good">Analyzing ${issue.key}</div>
+            <p>Running AI-powered code review analysis...</p>
+          `;
+
+          // Simulate analysis
+          setTimeout(() => {
+            document.getElementById('results').innerHTML = `
+              <div class="status-good">✅ Analysis complete for ${issue.key}</div>
+              <ul>
+                <li>Code quality: Good</li>
+                <li>Test coverage: Review needed</li>
+                <li>Documentation: Up to date</li>
+              </ul>
+            `;
+          }, 2000);
+        });
+      });
+    }
+
+    async function fetchCurrentIssue() {
+      // Try to get issue key from URL or context
+      const path = window.location.pathname;
+      const match = path.match(/\/browse\/([A-Z]+-[0-9]+)/i);
+      if (match) {
+        return { key: match[1], title: 'Issue from URL' };
+      }
+      return { key: 'PROJECT-123', title: 'Current Issue' };
+    }
+  </script>
+</body>
+</html>

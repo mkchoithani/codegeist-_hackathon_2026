@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "apiVersion": "2.0.0",
+  "manifest": {
+    "id": "ai-code-review-assistant",
+    "name": "AI Code Review Assistant",
+    "description": "An Atlassian Forge app that helps software teams with intelligent code review assistance and Jira integration",
+    "apiGroups": {
+      "jira": {
+        "modules": {
+        }
+      },
+      "confluence": {
+        "modules": {
+        }
+      }
+    },
+    "permissions": [
+      "read:jira-issues",
+      "write:jira-issues",
+      "read:confluence-content"
+    ]
+  }
+}

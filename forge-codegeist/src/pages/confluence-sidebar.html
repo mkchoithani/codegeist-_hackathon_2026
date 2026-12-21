@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html data-require="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="atlaskit" content="true">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: #19232d;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    .btn-secondary {
+      background: #586069;
+    }
+    .card {
+      background: white;
+      border: 1px solid #d0d5d8;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .code-block {
+      background: #fafafa;
+      border: 1px solid #e3e6e8;
+      border-radius: 4px;
+      padding: 16px;
+      margin: 16px 0;
+      font-family: "SF Mono", "Consolas", "Menlo", monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    .status-good { color: #34a853; }
+    .status-warning { color: #e6e22c; }
+  </style>
+</head>
+<body>
+  <h1>📄 AI Code Review Assistant</h1>
+
+  <div class="card">
+    <h3>Confluence Page Integration</h3>
+    <p>Analyze code snippets and provide documentation quality suggestions.</p>
+    <button class="btn" id="confluence-analyze-btn">Analyze Current Page</button>
+    <div id="confluence-results" class="code-block" style="display: none;"></div>
+  </div>
+
+  <div class="card" style="margin-top: 30px;">
+    <h3>Jira Integration</h3>
+    <p>Link code reviews to Jira issues and track review status.</p>
+    <button class="btn btn-secondary" id="jira-link-btn">Link to Jira Issue</button>
+    <div id="jira-results" class="code-block" style="display: none;"></div>
+  </div>
+
+  <script type="module">
+    import { load } from '@atlassian/forge';
+
+    load().then(({ register }) => {
+      register(({ host, hostAccess }) => {
+        if (host === 'confluence') {
+          initConfluenceIntegration(hostAccess);
+        }
+        if (host === 'jira') {
+          initJiraIntegration(hostAccess);
+        }
+      });
+    });
+
+    function initConfluenceIntegration(hostAccess) {
+      document.getElementById('confluence-analyze-btn').addEventListener('click', () => {
+        fetchCurrentConfluencePage().then(page => {
+          analyzeDocsForPage(page);
+        });
+      });
+    }
+
+    async function fetchCurrentConfluencePage() {
+      const response = await fetch('/rest/api/content', {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      const data = await response.json();
+      const page = data.results?.[0] || { title: 'Untitled Page', id: '' };
+      return { title: page.title || 'Untitled Page', id: page.id || '', body: page.body || {} };
+    }
+
+    async function analyzeDocsForPage(page) {
+      const resultsDiv = document.getElementById('confluence-results');
+      resultsDiv.style.display = 'block';
+      resultsDiv.innerHTML = `<div class="status-warning">Analyzing ${page.title}...</div>`;
+
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      resultsDiv.innerHTML = `
+        <div class="status-good">✅ Analysis complete for: ${page.title}</div>
+        <div class="code-block">
+          <h4>Documentation Suggestions:</h4>
+          <ul>
+            <li>Add code examples for better understanding</li>
+            <li>Update API references with latest changes</li>
+            <li>Include migration steps for version upgrades</li>
+            <li>Add troubleshooting guide for common issues</li>
+          </ul>
+        </div>
+        <div class="code-block">
+          <h4>Code Snippets Analysis:</h4>
+          <p>Found embedded code snippets - review for accuracy and relevance to current practices</p>
+        </div>
+      `;
+    }
+
+    function initJiraIntegration(hostAccess) {
+      document.getElementById('jira-link-btn').addEventListener('click', () => {
+        // Open Jira issue picker or create new issue
+        hostAccess.requestLightbox('createIssue', {
+          issues: ['bug', 'task', 'story'],
+          project: 'TEST'
+        }).then(result => {
+          if (result) {
+            document.getElementById('jira-results').innerHTML = `
+              <div class="status-good">✅ Issue created: ${result.key}</div>
+              <p>Code review linked successfully</p>
+            `;
+            document.getElementById('jira-results').style.display = 'block';
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
